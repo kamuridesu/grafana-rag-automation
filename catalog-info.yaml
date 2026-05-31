@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: grafana-rag-automation
+  description: automate grafana dashboards using local llama.cpp server and RAG
+  annotations:
+    gitea.com/project-slug: kamuridesu/grafana-rag-automation
+    github.com/project-slug: kamuridesu/grafana-rag-automation
+spec:
+  type: service
+  lifecycle: experimental
+  owner: kamuridesu

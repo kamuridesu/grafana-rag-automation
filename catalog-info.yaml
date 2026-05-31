@@ -2,7 +2,7 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: grafana-rag-automation
-  description: automate grafana dashboards using local llama.cpp server and RAG
+  description: AIOps agent that automates Grafana dashboard creation using a local LLM (Qwen3), MCP tools, Prometheus metric discovery, and RAG via Qdrant
   annotations:
     gitea.com/project-slug: kamuridesu/grafana-rag-automation
     github.com/project-slug: kamuridesu/grafana-rag-automation
@@ -10,3 +10,34 @@ spec:
   type: service
   lifecycle: experimental
   owner: kamuridesu
+  system: aiops
+  dependsOn:
+    - resource:default/prometheus
+    - resource:default/grafana
+    - resource:default/qdrant
+  providesApis:
+    - grafana-rag-automation-mcp
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: grafana-rag-automation-mcp
+  description: MCP server exposing three tools — discover_prometheus_metrics, search_architecture_docs, and deploy_grafana_dashboard — consumed by the AIOps agent
+spec:
+  type: mcp
+  lifecycle: experimental
+  owner: kamuridesu
+  definition: |
+    tools:
+      - name: discover_prometheus_metrics
+        description: Find active Prometheus metrics matching a keyword
+        input:
+          keyword: string
+      - name: search_architecture_docs
+        description: Semantic search over architecture docs stored in Qdrant
+        input:
+          query: string
+      - name: deploy_grafana_dashboard
+        description: Compile and deploy a grafanalib Python script as a Grafana dashboard
+        input:
+          python_code: string

@@ -1,0 +1,17 @@
+[project]
+name = "grafana-rag-automation"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "grafanalib>=0.7.1",
+    "httpx>=0.28.1",
+    "mcp[cli]>=1.27.2",
+    "openai>=2.38.0",
+    "qdrant-client[fastembed]>=1.18.0",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"

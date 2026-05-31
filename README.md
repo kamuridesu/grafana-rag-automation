@@ -15,3 +15,6 @@ Requirements:
 3. run the ingestion script to populate the vector db with `uv run ingest.py`
 4. run the main Python file with `uv run main.py agent` and wait for the agent to setup the dashboard.
 
+# Recommended models
+
+The best models that I've tested so far are the 4B ones like qwen3.5:4b and gemma4:e4b. <=3B and 8B aren't always reliable on my tests.

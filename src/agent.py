@@ -11,7 +11,7 @@ from src.env import OPENAI_API_KEY, OPENAI_URL
 
 llm_client = AsyncOpenAI(base_url=OPENAI_URL, api_key=OPENAI_API_KEY)
 
-MODEL_NAME = "qwen3:1.7b"
+MODEL_NAME = "qwen3.5:4b"
 
 
 async def run_agent(user_prompt: str):

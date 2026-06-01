@@ -14,7 +14,7 @@ llm_client = AsyncOpenAI(base_url=OPENAI_URL, api_key=OPENAI_API_KEY)
 MODEL_NAME = "qwen3.5:4b"
 
 
-async def run_agent(user_prompt: str):
+async def run_agent(user_prompt: str, verbose: bool = False):
     server_params = StdioServerParameters(
         command="uv", args=["run", "main.py", "mcp-server"]
     )
@@ -65,6 +65,7 @@ async def run_agent(user_prompt: str):
                         "    panels=[TimeSeries(title='Metric', targets=[Target(expr='metric_name', refId='A')])]\n"
                         ")\n"
                         "```\n"
+                        "If you need more examples, you MUST call the `search_architecture_docs` tool to search for context in the vector db."
                         "Only output the final text response AFTER the deployment tool returns a success URL."
                     ),
                 },
@@ -82,7 +83,8 @@ async def run_agent(user_prompt: str):
                     temperature=0.1,
                 )
 
-                print(response)
+                if verbose:
+                    print(response)
 
                 assistant_msg = response.choices[0].message
                 msg_dict = assistant_msg.model_dump(exclude_none=True)

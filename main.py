@@ -16,7 +16,7 @@ def main():
         usage()
     cmd = args[1]
     if cmd == "agent":
-        test_prompt = "Find the metrics related to node cpu usage via node exporter on prometheus, then create a Grafana dashboard visualizing it."
+        test_prompt = "Find the metrics related to node memory usage via node exporter on prometheus, then create a Grafana dashboard visualizing it."
         asyncio.run(run_agent(test_prompt))
         return
     elif cmd == "mcp-server":

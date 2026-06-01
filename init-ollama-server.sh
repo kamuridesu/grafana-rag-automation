@@ -5,4 +5,4 @@ until ollama list > /dev/null 2>&1; do
   sleep 1
 done
 
-[ $(ollama list | grep -c "qwen3:1.7b") -gt 0 ] || ollama pull qwen3:1.7b
+[ $(ollama list | grep -c "qwen3.5:4b") -gt 0 ] || ollama pull qwen3.5:4b

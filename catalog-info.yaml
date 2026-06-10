@@ -9,14 +9,14 @@ metadata:
 spec:
   type: service
   lifecycle: experimental
-  owner: kamuridesu
+  owner: infra
   system: aiops
   dependsOn:
     - resource:default/prometheus
     - resource:default/grafana
     - resource:default/qdrant
   providesApis:
-    - grafana-rag-automation-mcp
+    - api:grafana-rag-automation-mcp
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -26,7 +26,7 @@ metadata:
 spec:
   type: mcp
   lifecycle: experimental
-  owner: kamuridesu
+  owner: infra
   definition: |
     tools:
       - name: discover_prometheus_metrics
